@@ -1,0 +1,10 @@
+# Business Rules & Open Decisions Log
+
+| ID | Topic | PRD / Source Reference | Implementation Status in Phase 01 | Action Required Before Production Go-Live |
+| :--- | :--- | :--- | :--- | :--- |
+| **OPEN-1** | **Cancellation Refund Deduction** | PRD Section 18 #1 (`full ₹10,000` vs `₹10,000 minus fee`) | Configurable via `SiteSetting.business_rules.refundPolicyMode` & `refundDeductionPaise` (dev default: `0`) | Management to confirm exact fee & update Reservation Terms text before enabling live gateway |
+| **OPEN-2** | **Verified TN-RERA Numbers & Indexing Gate** | PRD Section 11, 18 #12 & Live Site `/about/legal-approval-process` | `seo_config.allowIndexing` defaults to `false` (`noindex, nofollow` + `robots.txt disallow`) | Approval Reviewer enters verified TN-RERA numbers for Star Meridian & Star Heritage and toggles indexing ON |
+| **OPEN-3** | **WhatsApp Business Flow Number & Callback Promise** | PRD Section 19 (W1, W2, W3) & Live Site (`75022 51555` vs `75027 51555`) | Configurable in `SiteSetting.company_facts.whatsappNumber`; webhook endpoint `/api/webhooks/whatsapp` active | Confirm official WhatsApp Business API number, provider credentials & callback SLA text |
+| **OPEN-4** | **Payment Gateway Production Keys** | PRD Section 18 & Dev Notes Section 5 | Runs in signed HMAC-SHA256 `sandbox` mode; disabled cleanly if `PAYMENT_GATEWAY_ENABLED=false` | Supply Star Promoters Razorpay/gateway live keys & perform ₹10,000 live test + refund |
+| **OPEN-5** | **8th Homepage Stat & Lead Retention Period** | PRD Section 6 #8 & Section 18 #2, #13 | Configured via `SiteSetting` (`homepage_stats` & `business_rules.leadRetentionDays = 1095`) | Sam / Legal to sign off Stat #8 label & DPDP lead retention days in Privacy Policy |
+| **OPEN-6** | **Payment Owner Alert Recipient** | PRD Section 18 #3 & Dev Notes Section 6 | Hourly reconciliation job logs mismatches and queues notifications for Finance role | Designate Payment Owner email/WhatsApp for production reconciliation alerts |

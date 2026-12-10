@@ -1,0 +1,16 @@
+{
+  "name": "@star-promoters/api-client",
+  "version": "1.0.0",
+  "private": true,
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "scripts": {
+    "build": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@star-promoters/types": "*"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.2"
+  }
+}

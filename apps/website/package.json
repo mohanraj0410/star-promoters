@@ -1,0 +1,37 @@
+{
+  "name": "@star-promoters/website",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev -p 3001",
+    "build": "next build",
+    "start": "next start -p 3001",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@hookform/resolvers": "^3.10.0",
+    "@star-promoters/api-client": "*",
+    "@star-promoters/design-tokens": "*",
+    "@star-promoters/types": "*",
+    "@star-promoters/ui": "*",
+    "@star-promoters/utils": "*",
+    "@star-promoters/validation": "*",
+    "@tanstack/react-query": "^5.62.11",
+    "framer-motion": "^12.4.7",
+    "lucide-react": "^0.469.0",
+    "next": "^15.3.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "react-hook-form": "^7.54.2",
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "autoprefixer": "^10.4.20",
+    "postcss": "^8.4.49",
+    "tailwindcss": "^3.4.17",
+    "typescript": "^5.7.2"
+  }
+}

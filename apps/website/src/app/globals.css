@@ -1,0 +1,49 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --brand-navy: #0f2c4f;
+  --brand-navy-dark: #091d36;
+  --brand-gold: #b8923d;
+  --brand-charcoal: #2d3748;
+  --brand-bg: #f7fafc;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+body {
+  background-color: #ffffff;
+  color: #2d3748;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+@layer utilities {
+  .container-editorial {
+    @apply mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-8;
+  }
+
+  .eyebrow-gold {
+    @apply text-[11px] font-semibold uppercase tracking-[0.18em] text-[#B8923D];
+  }
+
+  .eyebrow-navy {
+    @apply text-[11px] font-semibold uppercase tracking-[0.18em] text-[#0F2C4F];
+  }
+
+  .tabular-metrics {
+    font-variant-numeric: tabular-nums;
+  }
+}

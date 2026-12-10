@@ -1,0 +1,35 @@
+{
+  "name": "star-promoters-ecosystem",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "build:packages": "npm run build --workspace=@star-promoters/types && npm run build --workspace=@star-promoters/utils && npm run build --workspace=@star-promoters/validation && npm run build --workspace=@star-promoters/design-tokens && npm run build --workspace=@star-promoters/database && npm run build --workspace=@star-promoters/api-client && npm run build --workspace=@star-promoters/ui",
+    "build:api": "npm run build --workspace=@star-promoters/api",
+    "build:website": "npm run build --workspace=@star-promoters/website",
+    "build": "npm run build:packages && npm run build:api && npm run build:website",
+    "db:generate": "npm run generate --workspace=@star-promoters/database",
+    "db:migrate": "npm run migrate:dev --workspace=@star-promoters/database",
+    "db:push": "npm run push --workspace=@star-promoters/database",
+    "db:seed": "npm run seed --workspace=@star-promoters/database",
+    "dev:api": "npm run dev --workspace=@star-promoters/api",
+    "dev:website": "npm run dev --workspace=@star-promoters/website",
+    "test": "vitest run",
+    "guard:placeholders": "node infrastructure/scripts/check-placeholders.mjs"
+  },
+  "overrides": {
+    "@types/express": "4.17.21",
+    "@types/express-serve-static-core": "4.19.6"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "@types/supertest": "^6.0.2",
+    "supertest": "^7.0.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  }
+}

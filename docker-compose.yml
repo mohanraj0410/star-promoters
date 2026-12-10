@@ -1,0 +1,60 @@
+name: star-promoters
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: star-promoters-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: star_admin
+      POSTGRES_PASSWORD: star_dev_password
+      POSTGRES_DB: star_promoters
+      TZ: UTC
+    ports:
+      - "5436:5432"
+    volumes:
+      - star_pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U star_admin -d star_promoters"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  api:
+    build:
+      context: .
+      dockerfile: infrastructure/docker/Dockerfile.api
+    container_name: star-promoters-api
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://star_admin:star_dev_password@postgres:5432/star_promoters?schema=public
+      API_PORT: 4000
+      NODE_ENV: production
+      CORS_ORIGINS: http://localhost:3001
+      PAYMENT_GATEWAY_ENABLED: "true"
+      PAYMENT_GATEWAY_PROVIDER: sandbox
+      PAYMENT_GATEWAY_WEBHOOK_SECRET: ${PAYMENT_GATEWAY_WEBHOOK_SECRET:-sp_webhook_secret_dev_only}
+    ports:
+      - "4000:4000"
+
+  website:
+    build:
+      context: .
+      dockerfile: infrastructure/docker/Dockerfile.web
+      args:
+        APP_DIR: apps/website
+        PORT: 3001
+    container_name: star-promoters-website
+    depends_on:
+      - api
+    environment:
+      PORT: 3001
+      NEXT_PUBLIC_API_URL: http://localhost:4000
+      INTERNAL_API_URL: http://api:4000
+    ports:
+      - "3001:3001"
+
+volumes:
+  star_pg_data:

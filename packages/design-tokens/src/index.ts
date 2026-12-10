@@ -1,0 +1,97 @@
+export const BRAND_COLORS = {
+  navy: "#0F2C4F",
+  navyDark: "#0A1E37",
+  navyLight: "#1B3F6B",
+  gold: "#B8923D",
+  goldHover: "#A58030",
+  goldDarkText: "#7C5E1A",
+  charcoal: "#2D3748",
+  mutedText: "#4A5568",
+  lightBg: "#F7FAFC",
+  white: "#FFFFFF",
+  border: "#E2E8F0",
+} as const;
+
+export const PLOT_STATUS_TOKENS = {
+  AVAILABLE: {
+    label: "Available",
+    shortCode: "AVL",
+    hex: "#2F855A",
+    bgClass: "bg-[#2F855A]",
+    softBgClass: "bg-[#2F855A]/10",
+    textClass: "text-white",
+    softTextClass: "text-[#22543D]",
+    borderClass: "border-[#2F855A]",
+  },
+  BLOCKED: {
+    label: "Blocked",
+    shortCode: "BLK",
+    hex: "#D69E2E",
+    bgClass: "bg-[#D69E2E]",
+    softBgClass: "bg-[#D69E2E]/15",
+    textClass: "text-[#1A202C]",
+    softTextClass: "text-[#744210]",
+    borderClass: "border-[#D69E2E]",
+  },
+  ON_HOLD: {
+    label: "On Hold",
+    shortCode: "HLD",
+    hex: "#2B6CB0",
+    bgClass: "bg-[#2B6CB0]",
+    softBgClass: "bg-[#2B6CB0]/10",
+    textClass: "text-white",
+    softTextClass: "text-[#2A4365]",
+    borderClass: "border-[#2B6CB0]",
+  },
+  BOOKED: {
+    label: "Booked",
+    shortCode: "BKD",
+    hex: "#C05621",
+    bgClass: "bg-[#C05621]",
+    softBgClass: "bg-[#C05621]/10",
+    textClass: "text-white",
+    softTextClass: "text-[#7B341E]",
+    borderClass: "border-[#C05621]",
+  },
+  SOLD: {
+    label: "Sold",
+    shortCode: "SLD",
+    hex: "#718096",
+    bgClass: "bg-[#718096]",
+    softBgClass: "bg-[#718096]/15",
+    textClass: "text-white",
+    softTextClass: "text-[#2D3748]",
+    borderClass: "border-[#718096]",
+  },
+} as const;
+
+export const starPromotersTailwindTheme = {
+  colors: {
+    brand: {
+      navy: BRAND_COLORS.navy,
+      "navy-dark": BRAND_COLORS.navyDark,
+      "navy-light": BRAND_COLORS.navyLight,
+      gold: BRAND_COLORS.gold,
+      "gold-hover": BRAND_COLORS.goldHover,
+      "gold-dark": BRAND_COLORS.goldDarkText,
+      charcoal: BRAND_COLORS.charcoal,
+      bg: BRAND_COLORS.lightBg,
+      surface: BRAND_COLORS.white,
+    },
+    plot: {
+      available: PLOT_STATUS_TOKENS.AVAILABLE.hex,
+      blocked: PLOT_STATUS_TOKENS.BLOCKED.hex,
+      "on-hold": PLOT_STATUS_TOKENS.ON_HOLD.hex,
+      booked: PLOT_STATUS_TOKENS.BOOKED.hex,
+      sold: PLOT_STATUS_TOKENS.SOLD.hex,
+    },
+  },
+  borderRadius: {
+    DEFAULT: "8px",
+    card: "8px",
+    btn: "8px",
+  },
+  boxShadow: {
+    card: "0 4px 20px -2px rgba(15, 44, 79, 0.06), 0 1px 4px -1px rgba(15, 44, 79, 0.04)",
+  },
+};
